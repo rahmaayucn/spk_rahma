@@ -1,5 +1,5 @@
 import streamlit as st
-import matplotlib.pyplot as plt
+import pandas as pd
 
 st.set_page_config(page_title="Aplikasi Multi-Fungsi", page_icon="✨", layout="centered")
 
@@ -50,7 +50,6 @@ if menu == "Kalkulator":
             hasil = "Error: Tidak bisa dibagi 0" if b == 0 else a / b
         st.success(f"Hasil: **{hasil}**")
 
-
 elif menu == "Konversi Suhu":
     st.header("🌡️ Konversi Suhu")
 
@@ -75,7 +74,6 @@ elif menu == "Konversi Suhu":
         st.info(f"**{nilai} °F = {celcius} °C**")
         st.success(f"**{nilai} °F = {reamur} °R**")
 
-
 elif menu == "Deret Fibonacci":
     st.header("🔢 Deret Fibonacci")
 
@@ -93,10 +91,6 @@ elif menu == "Deret Fibonacci":
         hasil = fibonacci(int(n))
         st.success(f"Deret Fibonacci {n} suku: {hasil}")
 
-        # Visualisasi grafik
-        fig, ax = plt.subplots()
-        ax.plot(range(len(hasil)), hasil, marker="o", linestyle="--", color="green")
-        ax.set_title("Visualisasi Deret Fibonacci")
-        ax.set_xlabel("Index")
-        ax.set_ylabel("Nilai")
-        st.pyplot(fig)
+        # Visualisasi pakai line_chart (tanpa matplotlib)
+        df = pd.DataFrame({"Index": list(range(len(hasil))), "Nilai": hasil})
+        st.line_chart(df.set_index("Index"))
